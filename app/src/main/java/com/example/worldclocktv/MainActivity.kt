@@ -49,9 +49,13 @@ class MainActivity : Activity() {
         root.addView(bar)
         clocksBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         alarmsBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        root.addView(ScrollView(this).apply { addView(LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL; addView(clocksBox); addView(alarmsBox) } })
-        )
+        val inner = LinearLayout(this)
+        inner.orientation = LinearLayout.VERTICAL
+        inner.addView(clocksBox)
+        inner.addView(alarmsBox)
+        val scroll = ScrollView(this)
+        scroll.addView(inner)
+        root.addView(scroll)
         setContentView(root)
         build()
     }
